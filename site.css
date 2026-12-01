@@ -294,3 +294,27 @@ h1, h2, .door h2, .cat h2 { font-weight: 900; }
 @media (max-width: 760px) { .dunes .windpair .wcol { flex: 1 1 100% !important; } .dunes .srow.windpair { flex-wrap: wrap; } }
 .dunes .L-story .windpair .wcol figure { flex: none !important; width: 100%; }
 .dunes .L-story .windpair .wcol img.wbar { width: 210px; max-width: 100%; align-self: flex-start; }
+
+/* paged portfolio */
+html.paged .project { border-top: 0; margin: 0; padding: 0; }
+html.paged .ppage { margin: 20px auto; background: #fff; }
+html.paged section.project { border-top: 1px solid var(--hair); }
+html.flowed .ppage { margin-bottom: 40px; }
+
+/* project overview: heading and all eight tiles fit in one window */
+@media (min-width: 1001px) and (min-height: 520px) {
+  body.res { --gridw: min(100% - 2 * var(--gutter), max(820px, calc((100vh - 400px) / 2 * 4 / 3 * 4 + 72px))); }
+  body.res .pagehead { width: var(--gridw); margin: 0 auto; padding: 22px 0 14px; }
+  body.res .pagehead h1 { font-size: 34px; }
+  body.res .pagehead p { font-size: 13px; }
+  body.res .pagehead p.small { margin-top: 5px; font-size: 12px; }
+  body.res .pgrid { width: var(--gridw); margin: 0 auto 28px; padding: 0; }
+  body.res .pgrid .label { margin: 0 0 8px; font-size: 11px; }
+  body.res .pgrid ol { gap: 18px 24px; }
+  body.res .pgrid .tile { padding-top: 7px; }
+  body.res .pgrid .sc { margin-top: 7px; font-size: 9.5px; }
+  body.res .pgrid .row { margin-top: 3px; gap: 7px; }
+  body.res .pgrid .n { font-size: 10px; }
+  body.res .pgrid .pt { font-size: 13.5px; line-height: 1.25; }
+  body.res .pgrid .t { margin-top: 2px; font-size: 9.5px; }
+}
