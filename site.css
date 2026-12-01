@@ -245,3 +245,52 @@ body.home .door figure { width: 100%; }
 /* site typeface */
 :root { --font: "Lato", "Helvetica Neue", Arial, sans-serif; }
 h1, h2, .door h2, .cat h2 { font-weight: 900; }
+
+/* Design Research: project grid with moving tiles */
+.pgrid { padding: 0 var(--gutter); }
+.pgrid ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(28px, 3vw, 44px) clamp(14px, 2vw, 28px); }
+.pgrid a { display: flex; flex-direction: column; }
+.pgrid .tile { display: block; aspect-ratio: 4 / 3; overflow: hidden; border-top: 1px solid var(--ink); padding-top: 10px; }
+.pgrid .tile img, .pgrid .tile video { display: block; width: 100%; height: 100%; object-fit: contain; transition: opacity .2s; }
+.pgrid a:hover .tile img, .pgrid a:hover .tile video { opacity: .8; }
+.pgrid .sc { margin-top: 12px; font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--mute); }
+.pgrid .row { display: flex; gap: 9px; margin-top: 6px; align-items: baseline; }
+.pgrid .n { font-size: 11px; letter-spacing: .1em; color: var(--mute); }
+.pgrid .pt { font-size: clamp(15px, 1.35vw, 20px); line-height: 1.2; text-transform: uppercase; letter-spacing: -.01em; }
+.pgrid .t { margin-top: 4px; font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--mute); }
+.pgrid a:hover .pt { text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 1000px) { .pgrid ol { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .pgrid ol { grid-template-columns: 1fr; } }
+
+/* Living Dunes on screen */
+.dunes .sandwrap { position: relative; display: inline-block; white-space: nowrap; color: transparent; }
+.dunes .sandwrap img { position: absolute; left: -.3em; top: -.5em; width: 9em; max-width: none; height: auto; pointer-events: none; }
+.dunes .hero.duo { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); align-items: end; width: 100%; }
+.dunes .hero.duo figure { margin: 0; } .dunes .hero.duo img { width: 100%; height: auto; max-height: none; }
+.dunes .cornermap { max-width: 420px; margin: 28px auto 0 0; padding: 0 var(--gutter); box-sizing: content-box; }
+.dunes .cornermap svg { width: 100%; height: auto; display: block; }
+.dunes .L-story { display: flex; flex-direction: column; gap: 22px; aspect-ratio: auto; width: min(1100px, calc(100% - 2 * var(--gutter))); margin-left: auto; margin-right: auto; padding-left: 0; padding-right: 0; }
+.dunes .srow { display: flex; gap: 20px; align-items: flex-end; width: 100%; } .dunes .srow figure { flex: 1 1 0; min-width: 0; margin: 0; }
+.dunes .srow img { display: block; width: 100%; height: auto; max-height: none; object-fit: contain; }
+.dunes .L-story.four .srow img { aspect-ratio: 8 / 5; object-fit: cover; }
+.dunes .sheetcopy { columns: 2; column-gap: 36px; width: 100%; } .dunes .sheetcopy p { margin: 0 0 .8em; }
+.dunes .windpair .wcol { min-width: 0; display: flex; flex-direction: column; gap: 8px; } .dunes .windpair .wcol figure { margin: 0; }
+.dunes .windpair .wcol figure img { width: 100%; height: auto; } .dunes .wbar { width: 210px; max-width: 100%; height: auto; }
+.dunes .paircap { width: 100%; margin: -10px 0 0; padding-top: 5px; border-top: 1px solid var(--hair); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--mute); }
+.dunes .evohead { width: 100%; margin: 0; padding-bottom: 5px; border-bottom: 1px solid var(--ink); font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.dunes .evogrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; width: 100%; } .dunes .evogrid figure { margin: 0; } .dunes .evogrid img { display: block; width: 100%; height: auto; }
+.dunes .evogrid figcaption { text-transform: none; letter-spacing: 0; font-size: 13px; line-height: 1.4; color: var(--ink); } .dunes .evogrid figcaption span { display: block; font-weight: 700; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+@media (max-width: 760px) {
+  .dunes .hero.duo, .dunes .evogrid { grid-template-columns: 1fr; }
+  .dunes .srow { flex-wrap: wrap; } .dunes .srow figure { flex: 1 1 100%; }
+  .dunes .sheetcopy { columns: 1; }
+}
+/* Living Dunes: every figure takes its natural height on screen, so nothing overlaps */
+.dunes .L-story, .dunes .L-story .srow { height: auto; min-height: 0; overflow: visible; }
+.dunes .L-story figure { height: auto !important; min-height: 0; justify-content: flex-start; }
+.dunes .L-story figure img { height: auto !important; max-height: none !important; flex: none; }
+.dunes .L-story .wbar { flex: none; height: auto; }
+.dunes .L-story .srow.paths img { max-height: 420px !important; width: 100%; object-fit: contain; }
+@media (max-width: 760px) { .dunes .windpair .wcol { flex: 1 1 100% !important; } .dunes .srow.windpair { flex-wrap: wrap; } }
+.dunes .L-story .windpair .wcol figure { flex: none !important; width: 100%; }
+.dunes .L-story .windpair .wcol img.wbar { width: 210px; max-width: 100%; align-self: flex-start; }
