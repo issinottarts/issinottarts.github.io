@@ -303,14 +303,14 @@ html.flowed .ppage { margin-bottom: 40px; }
 
 /* project overview: heading and all eight tiles fit in one window */
 @media (min-width: 1001px) and (min-height: 520px) {
-  body.res { --gridw: min(100% - 2 * var(--gutter), max(820px, calc((100vh - 400px) / 2 * 4 / 3 * 4 + 72px))); }
+  body.res { --gridw: min(100% - 2 * var(--gutter), max(820px, calc((100vh - 400px) / 2 * 4 / 3 * 5 + 96px))); }
   body.res .pagehead { width: var(--gridw); margin: 0 auto; padding: 22px 0 14px; }
   body.res .pagehead h1 { font-size: 34px; }
   body.res .pagehead p { font-size: 13px; }
   body.res .pagehead p.small { margin-top: 5px; font-size: 12px; }
   body.res .pgrid { width: var(--gridw); margin: 0 auto 28px; padding: 0; }
   body.res .pgrid .label { margin: 0 0 8px; font-size: 11px; }
-  body.res .pgrid ol { gap: 18px 24px; }
+  body.res .pgrid ol { gap: 18px 24px; grid-template-columns: repeat(5, minmax(0, 1fr)); }
   body.res .pgrid .tile { padding-top: 7px; }
   body.res .pgrid .sc { margin-top: 7px; font-size: 9.5px; }
   body.res .pgrid .row { margin-top: 3px; gap: 7px; }
