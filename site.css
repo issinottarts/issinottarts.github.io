@@ -318,3 +318,52 @@ html.flowed .ppage { margin-bottom: 40px; }
   body.res .pgrid .pt { font-size: 13.5px; line-height: 1.25; }
   body.res .pgrid .t { margin-top: 2px; font-size: 9.5px; }
 }
+
+/* home: name in heading style, smaller; Design Research wide, Studio Art as a narrower tile beside it */
+body.home .homehero { display: block; }
+body.home .homehero h1 { font-weight: 800; letter-spacing: -.03em; line-height: 1; text-transform: uppercase; white-space: nowrap; }
+@media screen and (min-width: 801px) {
+  body.home .homehero { padding: clamp(10px, 2.4vh, 26px) 14px 0; }
+  body.home .homehero h1 { font-size: clamp(30px, 4.2vw, 56px); }
+  body.home .doors { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); gap: 14px; }
+  body.home .door h2 { font-size: clamp(14px, 1.8vw, 24px); }
+  body.home .door.big h2 { font-size: clamp(18px, 2.6vw, 34px); }
+}
+@media screen and (max-width: 800px) {
+  body.home .homehero { padding: 20px 14px 4px; }
+  body.home .homehero h1 { font-size: clamp(26px, 8vw, 44px); }
+  body.home .doors { grid-template-columns: 1fr; gap: 18px; margin-top: 16px; }
+  body.home .door.small figure img { aspect-ratio: 16 / 7; }
+  body.home .door h2 { font-size: clamp(18px, 5.4vw, 26px); }
+}
+/* no numbers on the home tiles */
+body.home .door div { grid-template-columns: 1fr !important; margin-left: 0; }
+body.home .door p { grid-column: auto; }
+/* home: short bio beside the name; let tile captions show in full */
+body.home .homehero .bio { margin: 0; font-size: 13px; line-height: 1.5; font-weight: 400; max-width: 62ch; color: var(--ink); text-transform: none; letter-spacing: 0; }
+@media screen and (min-width: 801px) {
+  body.home .homehero { display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; }
+  body.home .homehero .bio { font-size: clamp(11px, 1vw, 13px); padding-bottom: .3em; }
+  body.home .door > div { height: auto !important; overflow: visible !important; }
+  body.home .door p { min-height: 0 !important; }
+}
+@media screen and (max-width: 800px) { body.home .homehero .bio { margin-top: 12px; font-size: 14px; } }
+/* home: Design Research shows the whole Ferro-Phyte model on white */
+body.home .door.big figure img { object-fit: contain; background: #fff; }
+@media screen and (max-width: 800px) { body.home .door.big figure img { aspect-ratio: 16 / 10; } }
+/* home: stacked name */
+body.home .homehero h1 { white-space: normal; }
+@media screen and (min-width: 801px) { body.home .homehero h1 { font-size: clamp(28px, 3.6vw, 50px); line-height: .98; } body.home .homehero { align-items: flex-end; } }
+/* home: name back on one line, no bio */
+body.home .homehero h1 { white-space: nowrap; }
+@media screen and (min-width: 801px) { body.home .homehero { display: block; } body.home .homehero h1 { font-size: clamp(30px, 4.2vw, 56px); line-height: 1; } }
+/* home: Design Research tile is a close-up of the Ferro-Phyte honeycomb */
+body.home .door.big figure img { object-fit: cover; object-position: 50% 50%; }
+/* home: Design Research tile is the mycelium close-up */
+body.home .door.big figure img { object-fit: cover; object-position: 50% 50%; background: none; }
+@media screen and (max-width: 800px) { body.home .door.big figure img { aspect-ratio: 4 / 3; } }
+/* home: both titles the same size; Studio Art panel thinner */
+@media screen and (min-width: 801px) {
+  body.home .doors { grid-template-columns: minmax(0, 3.6fr) minmax(0, 1fr) !important; }
+  body.home .door h2, body.home .door.big h2, body.home .door.small h2 { font-size: clamp(18px, 2.6vw, 34px) !important; letter-spacing: -.04em; }
+}
